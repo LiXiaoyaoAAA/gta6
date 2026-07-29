@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Site Factory - 一键生成海外赚钱网站</title>
+<style>
+:root {
+  --primary: #6366f1; --primary-dark: #4f46e5; --secondary: #f59e0b;
+  --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #252542;
+  --text: #f1f1f6; --text-muted: #9595b8; --border: #2e2e4f; --radius: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh; line-height:1.6; }
+.container { max-width:1200px; margin:0 auto; padding:0 24px; }
+header { padding:20px 0; border-bottom:1px solid var(--border); position:sticky; top:0;
+  background:rgba(15,15,26,.85); backdrop-filter:blur(12px); z-index:100; }
+header .container { display:flex; align-items:center; justify-content:space-between; }
+.logo { font-size:22px; font-weight:700; background:linear-gradient(135deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.sub-logo { font-size:12px; color:var(--text-muted); }
+.btn { padding:10px 24px; border-radius:var(--radius); border:none; font-size:15px; font-weight:600;
+  cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(99,102,241,.4); }
+.btn-secondary { background:var(--surface-2); color:var(--text); border:1px solid var(--border); }
+.btn-secondary:hover { background:var(--border); }
+.btn-success { background:linear-gradient(135deg,#10b981,#059669); color:#fff; }
+.btn-gold { background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; }
+.btn-sm { padding:6px 14px; font-size:13px; }
+.btn:disabled { opacity:.5; cursor:not-allowed; transform:none !important; }
+
+.hero { text-align:center; padding:60px 0 40px; }
+.hero h1 { font-size:clamp(28px,4vw,48px); font-weight:800; line-height:1.2; margin-bottom:12px; }
+.hero h1 .glow { background:linear-gradient(135deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero p { font-size:16px; color:var(--text-muted); max-width:640px; margin:0 auto 24px; }
+.hero-stats { display:flex; justify-content:center; gap:32px; margin:24px 0; flex-wrap:wrap; }
+.hero-stats .stat { text-align:center; }
+.hero-stats .stat .num { font-size:28px; font-weight:800; color:var(--primary); }
+.hero-stats .stat .label { font-size:12px; color:var(--text-muted); }
+
+.steps-bar { display:flex; justify-content:center; gap:8px; margin-bottom:32px; }
+.step-dot { width:10px; height:10px; border-radius:50%; background:var(--border); transition:all .3s; }
+.step-dot.active { background:var(--primary); box-shadow:0 0 12px rgba(99,102,241,.5); }
+.step-dot.done { background:#10b981; }
+.step-panel { display:none; }
+.step-panel.active { display:block; }
+.step-panel h2 { font-size:24px; font-weight:700; margin-bottom:4px; }
+.step-panel .subtitle { color:var(--text-muted); margin-bottom:24px; font-size:14px; }
+
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-bottom:24px; }
+.card-select { background:var(--surface); border:2px solid var(--border); border-radius:var(--radius);
+  padding:20px; text-align:center; cursor:pointer; transition:all .2s; }
+.card-select:hover { border-color:var(--primary); transform:translateY(-2px); }
+.card-select.selected { border-color:var(--primary); background:rgba(99,102,241,.1);
+  box-shadow:0 0 20px rgba(99,102,241,.15); }
+.card-select .icon { font-size:36px; margin-bottom:8px; }
+.card-select .label { font-weight:600; font-size:14px; }
+.card-select .desc { font-size:12px; color:var(--text-muted); margin-top:4px; }
+.card-select .tag { display:inline-block; font-size:10px; padding:2px 8px; border-radius:10px;
+  background:var(--surface-2); color:var(--text-muted); margin-top:8px; }
+.card-select .tag.easy { background:rgba(16,185,129,.15); color:#10b981; }
+.card-select .tag.hard { background:rgba(245,158,11,.15); color:#f59e0b; }
+
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-weight:600; font-size:13px; margin-bottom:4px; color:var(--text-muted); }
+.form-group input, .form-group textarea, .form-group select { width:100%; padding:10px 14px;
+  background:var(--surface); border:1px solid var(--border); border-radius:8px; color:var(--text);
+  font-size:14px; transition:border .2s; font-family:inherit; }
+.form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(99,102,241,.15); }
+.form-group textarea { min-height:80px; resize:vertical; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+.step-nav { display:flex; justify-content:space-between; margin-top:24px; padding-top:20px;
+  border-top:1px solid var(--border); }
+.preview-frame { width:100%; min-height:450px; border-radius:var(--radius); border:1px solid var(--border);
+  background:#fff; overflow:hidden; }
+.preview-frame iframe { width:100%; min-height:450px; border:none; }
+.preview-toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.preview-toolbar .title { font-weight:600; font-size:15px; }
+.device-switch { display:flex; gap:4px; background:var(--surface); border-radius:8px; padding:3px; }
+.device-btn { padding:5px 12px; border:none; background:transparent; color:var(--text-muted);
+  border-radius:6px; cursor:pointer; font-size:12px; }
+.device-btn.active { background:var(--surface-2); color:var(--text); }
+
+.loading-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+  background:rgba(15,15,26,.85); backdrop-filter:blur(8px); z-index:999;
+  align-items:center; justify-content:center; flex-direction:column; }
+.loading-overlay.show { display:flex; }
+.spinner { width:40px; height:40px; border:3px solid var(--border); border-top-color:var(--primary);
+  border-radius:50%; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.loading-text { margin-top:16px; color:var(--text-muted); font-size:15px; }
+.loading-sub { font-size:12px; color:var(--text-muted); margin-top:6px; opacity:.7; }
+
+.model-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; margin-bottom:16px; }
+.model-card h3 { font-size:16px; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.model-card .flow { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+.model-card .flow-step { background:var(--surface-2); padding:4px 10px; border-radius:6px;
+  font-size:12px; color:var(--text-muted); }
+.model-card .flow-step.arrow { background:transparent; color:var(--primary); }
+.model-card .highlight-box { background:rgba(99,102,241,.08); border:1px solid rgba(99,102,241,.2);
+  border-radius:8px; padding:12px; font-size:13px; margin-top:10px; }
+
+.preview-empty { display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:450px; color:#999; text-align:center; padding:40px; }
+.template-section { padding:40px 0; border-top:1px solid var(--border); }
+.template-section h2 { text-align:center; font-size:24px; margin-bottom:8px; }
+.monetize-badge { display:inline-flex; align-items:center; gap:4px; font-size:11px;
+  padding:3px 10px; border-radius:10px; background:rgba(245,158,11,.15); color:#f59e0b; }
+.monetize-badge.ads { background:rgba(59,130,246,.15); color:#3b82f6; }
+.monetize-badge.member { background:rgba(16,185,129,.15); color:#10b981; }
+footer { border-top:1px solid var(--border); padding:20px 0; text-align:center;
+  color:var(--text-muted); font-size:13px; }
+@media (max-width:768px) { .form-row { grid-template-columns:1fr; }
+  .card-grid { grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); }
+  .hero-stats { gap:16px; } }
+</style>
+</head>
+<body>
+<header><div class="container">
+  <div><div class="logo">AI Site Factory</div><div class="sub-logo">Build overseas monetizable sites with AI</div></div>
+  <div class="header-actions"><button class="btn btn-secondary btn-sm" onclick="window.location.reload()">&#8635; Reset</button></div>
+</div></header>
+<div class="container">
+  <section class="hero" id="heroSection">
+    <h1>Build <span class="glow">Money-Making</span> Websites<br>with Zero Coding</h1>
+    <p>Inspired by the "97 dad" who makes $20-50K/month with AI-built sites.<br>
+    Generate guide sites & AI tool sites for the overseas market in minutes.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">300+</div><div class="label">Sites Built</div></div>
+      <div class="stat"><div class="num">$20-50K</div><div class="label">Peak Monthly Rev</div></div>
+      <div class="stat"><div class="num">AI 100%</div><div class="label">No Code Needed</div></div>
+    </div>
+    <button class="btn btn-gold" onclick="startBuilder()">Start Building &rarr;</button>
+  </section>
+
+  <section id="builderSection" style="display:none;padding:30px 0 60px;">
+    <div class="steps-bar" id="stepsBar"></div>
+
+    <div class="step-panel" id="step1">
+      <h2>Choose Your Site Type</h2>
+      <p class="subtitle">Two proven models from the video. Start with Guide sites if you're new.</p>
+      <div class="card-grid" id="typeGrid"></div>
+      <div class="step-nav"><div></div>
+        <button class="btn btn-primary" onclick="nextStep(1)" id="step1Next" disabled>Next &rarr;</button></div>
+    </div>
+
+    <div class="step-panel" id="step2">
+      <h2>Choose a Niche</h2>
+      <p class="subtitle" id="nicheSubtitle">Select a specific topic for your site.</p>
+      <div class="card-grid" id="nicheGrid"></div>
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="prevStep(2)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="nextStep(2)" id="step2Next" disabled>Next &rarr;</button></div>
+    </div>
+
+    <div class="step-panel" id="step3">
+      <h2>Customize Your Site</h2>
+      <p class="subtitle">Fill in details and the AI template engine will generate your site.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Site Name *</label>
+          <input type="text" id="inputName" placeholder="e.g. Stardew Valley Guide" oninput="checkStep3()"></div>
+        <div class="form-group"><label>Tagline</label>
+          <input type="text" id="inputTagline" placeholder="e.g. The Ultimate Resource Hub"></div>
+      </div>
+      <div class="form-group" id="descGroup">
+        <label id="descLabel">Description *</label>
+        <textarea id="inputDesc" placeholder="Describe what your site covers..." oninput="checkStep3()"></textarea>
+      </div>
+      <div class="form-group" id="featureGroup" style="display:none;">
+        <label>Key Features (one per line)</label>
+        <textarea id="inputFeatures" placeholder="List the features or tools your site offers..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Primary Color</label>
+          <div class="color-options" id="colorOptions" style="display:flex;gap:8px;flex-wrap:wrap;"></div></div>
+        <div class="form-group"><label>Style</label>
+          <select id="styleSelect"><option value="modern">Modern Clean</option>
+          <option value="playful">Playful & Creative</option>
+          <option value="minimal">Minimal White</option>
+          <option value="dark">Dark Bold</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Your Email (for contact/page)</label>
+          <input type="email" id="inputEmail" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Social / GitHub URL</label>
+          <input type="text" id="inputSocial" placeholder="https://github.com/yourname"></div>
+      </div>
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="prevStep(3)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="nextStep(3)" id="step3Next" disabled>Generate Site &rarr;</button></div>
+    </div>
+
+    <div class="step-panel" id="step4">
+      <h2>Site Preview</h2>
+      <p class="subtitle">Your site is ready. Preview, download, and deploy.</p>
+      <div class="preview-toolbar">
+        <span class="title" id="previewTitle">Your Site</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="device-switch">
+            <button class="device-btn active" onclick="setPreviewDevice('desktop')">Desktop</button>
+            <button class="device-btn" onclick="setPreviewDevice('mobile')">Mobile</button>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="downloadSite()">&#8595; Download HTML</button>
+        </div>
+      </div>
+      <div class="preview-frame" id="previewFrame">
+        <div class="preview-empty"><div style="font-size:48px;margin-bottom:12px;">&#9203;</div>
+          <h3>Generating...</h3></div></div>
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="prevStep(4)">&larr; Modify</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="regenerateSite()">&#8635; Regenerate</button>
+          <button class="btn btn-gold" onclick="showNextSteps()">Next Steps &#8599;</button></div></div>
+    </div>
+  </section>
+
+  <section class="template-section" id="modelSection">
+    <h2>The Playbook (from the video)</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:24px;font-size:14px;">
+      How the 97 dad built a $20-50K/month site empire</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;">
+      <div class="model-card">
+        <h3>&#128218; Guide Sites (攻略站)</h3>
+        <p style="font-size:13px;color:var(--text-muted);">Best for beginners. Content-focused sites monetized by Google AdSense.</p>
+        <div class="flow">
+          <span class="flow-step">Pick trending game/product</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">AI writes guides</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">Host + domain</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">Google AdSense</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">&#36; Ad Revenue</span>
+        </div>
+        <div class="highlight-box">&#128176; Entry cost: ~$10/yr (domain) | Timeline: 1-2 weeks to first &#36;</div>
+      </div>
+      <div class="model-card">
+        <h3>&#9889; AI Tool Sites (AI工具站)</h3>
+        <p style="font-size:13px;color:var(--text-muted);">Higher barrier, higher income. Build AI tool wrappers with credit paywall.</p>
+        <div class="flow">
+          <span class="flow-step">AI tool idea</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">AI builds UI + API</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">Credit system</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">User pays &#36;</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">% Profit</span>
+        </div>
+        <div class="highlight-box">&#128176; Pricing: $10/100 credits, $100/3000 credits | Model call = credit cost</div>
+      </div>
+      <div class="model-card">
+        <h3>&#128293; Traffic Methods</h3>
+        <p style="font-size:13px;color:var(--text-muted);">Free + paid traffic strategies from the video.</p>
+        <div class="flow">
+          <span class="flow-step">Forum backlinks</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">AI writes comments</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">Organic traffic</span>
+          <span class="flow-step arrow">|</span>
+          <span class="flow-step">Paid ads</span>
+          <span class="flow-step arrow">&rarr;</span>
+          <span class="flow-step">Scaled revenue</span>
+        </div>
+        <div class="highlight-box">&#128221; Pro tip: AI writes all forum comments. When blocked, paste error back to AI to fix.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer><div class="container">
+  <p>AI Site Factory &mdash; Build for the overseas market. Monetize with ads & memberships.</p>
+</div></footer>
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">AI is building your site...</div>
+  <div class="loading-sub">Composing template based on your niche</div>
+</div>
+<script>
+const SITE_TYPES = [
+  {id:"guide",label:"Guide / Info Site",icon:"📖",desc:"Game guides, reviews, tutorials",tag:"Easy start",tagClass:"easy",monetize:"Google AdSense"},
+  {id:"aitool",label:"AI Tool Site",icon:"⚡",desc:"AI tool wrappers with credit paywall",tag:"Higher income",tagClass:"hard",monetize:"Membership + Credits"},
+];
+const NICHES = {
+  guide: [
+    {id:"gaming",label:"Game Guides",icon:"🎮",desc:"Trending games walkthroughs & tips"},
+    {id:"review",label:"Product Reviews",icon:"⭐",desc:"Reviews, comparisons, affiliate"},
+    {id:"tutorial",label:"How-To Tutorials",icon:"📚",desc:"Step-by-step guides and tips"},
+    {id:"tech",label:"Tech News/Blog",icon:"💻",desc:"Tech updates and analysis"},
+    {id:"ai-news",label:"AI News & Tools",icon:"🤖",desc:"AI trends, tool reviews"},
+    {id:"health",label:"Health & Fitness",icon:"💪",desc:"Workout, nutrition guides"},
+  ],
+  aitool: [
+    {id:"image",label:"AI Image Tools",icon:"🎨",desc:"Image gen, style transfer, upscale"},
+    {id:"anime",label:"Anime/Manga AI",icon:"🦸",desc:"Photo to anime, style filters"},
+    {id:"writing",label:"AI Writing Tools",icon:"✍️",desc:"Content gen, copywriting"},
+    {id:"voice",label:"AI Voice/Audio",icon:"🎵",desc:"TTS, voice cloning, music"},
+    {id:"video",label:"AI Video Tools",icon:"🎬",desc:"Video gen, editing AI"},
+    {id:"code",label:"AI Coding Tools",icon:"🔧",desc:"Code gen, debug, review"},
+  ],
+};
+const COLORS = [
+  {name:"Indigo",hex:"#6366f1"},{name:"Emerald",hex:"#10b981"},{name:"Rose",hex:"#ec4899"},
+  {name:"Orange",hex:"#f97316"},{name:"Blue",hex:"#3b82f6"},{name:"Amber",hex:"#f59e0b"},
+  {name:"Purple",hex:"#8b5cf6"},{name:"Teal",hex:"#14b8a6"},
+];
+
+let state = {step:0,type:null,niche:null,color:"#6366f1",style:"modern",
+  name:"",tagline:"",desc:"",features:"",email:"",social:""};
+
+function init() {
+  renderTypes(); renderColors(); renderStepsBar();
+}
+function renderStepsBar() {
+  const b=document.getElementById("stepsBar");b.innerHTML="";
+  for(let i=0;i<4;i++){const d=document.createElement("div");d.className="step-dot";b.appendChild(d);}
+  updateStepsBar();
+}
+function updateStepsBar() {
+  document.querySelectorAll(".step-dot").forEach((d,i)=>{d.className="step-dot";
+    if(i===state.step)d.classList.add("active");else if(i<state.step)d.classList.add("done");});
+}
+function renderTypes() {
+  const g=document.getElementById("typeGrid");g.innerHTML="";
+  SITE_TYPES.forEach(t=>{
+    const c=document.createElement("div");c.className="card-select";
+    c.innerHTML='<div class="icon">'+t.icon+'</div><div class="label">'+t.label+'</div><div class="desc">'+t.desc+'</div><span class="tag '+t.tagClass+'">'+t.tag+'</span><div style="font-size:11px;color:var(--text-muted);margin-top:6px;">&#36; '+t.monetize+'</div>';
+    c.onclick=()=>{document.querySelectorAll("#typeGrid .card-select").forEach(x=>x.classList.remove("selected"));c.classList.add("selected");state.type=t.id;document.getElementById("step1Next").disabled=false;};
+    g.appendChild(c);
+  });
+}
+function renderNiches() {
+  const g=document.getElementById("nicheGrid");g.innerHTML="";
+  const items=NICHES[state.type]||[];
+  const sub=document.getElementById("nicheSubtitle");
+  sub.textContent=state.type==="guide"?"Pick a niche for your content site. Trending topics = more traffic.":"Pick an AI tool category. Tools that solve real problems = recurring revenue.";
+  items.forEach(n=>{
+    const c=document.createElement("div");c.className="card-select";
+    c.innerHTML='<div class="icon">'+n.icon+'</div><div class="label">'+n.label+'</div><div class="desc">'+n.desc+'</div>';
+    c.onclick=()=>{document.querySelectorAll("#nicheGrid .card-select").forEach(x=>x.classList.remove("selected"));c.classList.add("selected");state.niche=n.id;document.getElementById("step2Next").disabled=false;};
+    g.appendChild(c);
+  });
+}
+function renderColors() {
+  const co=document.getElementById("colorOptions");co.innerHTML="";
+  COLORS.forEach(c=>{const s=document.createElement("div");s.className="color-swatch"
+    +(c.hex===state.color?" selected":"");s.style.cssText="width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;background:"+c.hex;
+    s.title=c.name;
+    s.onclick=()=>{document.querySelectorAll(".color-swatch").forEach(x=>x.classList.remove("selected"));s.classList.add("selected");state.color=c.hex;};
+    co.appendChild(s);});
+}
+function startBuilder() {
+  document.getElementById("heroSection").style.display="none";
+  document.getElementById("modelSection").style.display="none";
+  document.getElementById("builderSection").style.display="block";
+  goToStep(0);
+}
+function goToStep(idx) {
+  state.step=idx;
+  document.querySelectorAll(".step-panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("step"+(idx+1)).classList.add("active");
+  updateStepsBar();
+  if(idx===1)renderNiches();
+  if(idx===2){const dg=document.getElementById("descGroup"),fg=document.getElementById("featureGroup"),dl=document.getElementById("descLabel");
+    if(state.type==="aitool"){dg.style.display="block";dl.textContent="Tool Description *";fg.style.display="block";}
+    else{dg.style.display="block";dl.textContent="Site Description *";fg.style.display="none";}}
+  window.scrollTo({top:document.getElementById("builderSection").offsetTop-80,behavior:"smooth"});
+}
+function nextStep(c) {
+  if(c===0&&state.type)goToStep(1);
+  else if(c===1&&state.niche)goToStep(2);
+  else if(c===2&&state.name&&state.desc){generateSite();goToStep(3);}
+}
+function prevStep(c){goToStep(c-1);}
+function checkStep3() {
+  state.name=document.getElementById("inputName").value.trim();
+  state.desc=document.getElementById("inputDesc").value.trim();
+  document.getElementById("step3Next").disabled=!(state.name&&state.desc);
+}
+document.addEventListener("input",function(e){
+  if(e.target.id==="inputTagline")state.tagline=e.target.value.trim();
+  if(e.target.id==="inputFeatures")state.features=e.target.value;
+  if(e.target.id==="inputEmail")state.email=e.target.value.trim();
+  if(e.target.id==="inputSocial")state.social=e.target.value.trim();
+});
+document.getElementById("styleSelect").addEventListener("change",function(){state.style=this.value;});
+
+function generateSite() {
+  document.getElementById("loadingOverlay").classList.add("show");
+  setTimeout(()=>{showPreview(composeSite());document.getElementById("loadingOverlay").classList.remove("show");},1500);
+}
+function regenerateSite(){generateSite();}
+
+function composeSite() {
+  const s=state;
+  const siteName=s.name||"My Site";
+  const tagline=s.tagline||"Your Ultimate Resource";
+  const desc=s.desc||"Welcome to our site";
+  const style=s.style||"modern";
+  const c=s.color;
+  const isDark=style==="dark"||style==="modern";
+  const bg=isDark?"#0f0f1a":"#ffffff";
+  const tc=isDark?"#f1f1f6":"#1a1a2e";
+  const mc=isDark?"#9595b8":"#666";
+  const sc=isDark?"#1a1a2e":"#f8f8fc";
+  const bc=isDark?"#2e2e4f":"#e5e7eb";
+  const heroG="linear-gradient(135deg,"+c+"cc,"+c+"44)";
+  const features=s.features?s.features.split("
+").filter(f=>f.trim()):[];
+
+  let body="";
+
+  if(s.type==="guide") {
+    // Guide/info site template
+    const articles = [
+      {title:"Getting Started Guide",desc:"A complete walkthrough for beginners covering all the basics you need to know.",cat:"Beginner"},
+      {title:"Advanced Tips & Tricks",desc:"Expert-level strategies and hidden mechanics that most players miss.",cat:"Advanced"},
+      {title:"Latest Updates",desc:"Everything new in the latest patch - changes, additions, and fixes.",cat:"News"},
+      {title:"Resource Guide",desc:"Where to find the best resources, items, and hidden collectibles.",cat:"Guides"},
+      {title:"Build Guide",desc:"Optimal builds and loadouts for different playstyles and scenarios.",cat:"Meta"},
+      {title:"Community Spotlight",desc:"Best community creations, mods, and fan content you should check out.",cat:"Community"},
+    ];
+    body='<nav style="padding:14px 0;border-bottom:1px solid '+bc+';display:flex;justify-content:space-between;align-items:center;">'
+      +'<div style="font-size:18px;font-weight:700;color:'+c+';">'+siteName+'</div>'
+      +'<div style="display:flex;gap:20px;">'
+      +['Guides','News','Resources','About'].map(l=>'<a href="#" style="color:'+mc+';text-decoration:none;font-size:13px;">'+l+'</a>').join("")
+      +'</div></nav>'
+      +'<div class="hero" style="padding:50px 0 40px;text-align:center;background:'+heroG+';margin:0 -999px;padding-left:999px;padding-right:999px;">'
+      +'<h1 style="font-size:clamp(24px,3.5vw,40px);font-weight:800;margin-bottom:10px;">'+tagline+'</h1>'
+      +'<p style="font-size:15px;color:'+(isDark?"#ccc":"#555")+';max-width:550px;margin:0 auto 24px;">'+desc+'</p>'
+      +'<a href="#" style="display:inline-block;padding:12px 32px;background:'+c+';color:#fff;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;">Browse Guides</a>'
+      +'</div>'
+      +'<div style="padding:30px 0;">'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">'
+      +articles.map(a=>'<div style="background:'+sc+';border:1px solid '+bc+';border-radius:10px;padding:20px;">'
+        +'<span style="font-size:11px;color:'+c+';font-weight:600;">'+a.cat+'</span>'
+        +'<h3 style="font-size:16px;margin:6px 0 8px;">'+a.title+'</h3>'
+        +'<p style="font-size:13px;color:'+mc+';">'+a.desc+'</p>'
+        +'<a href="#" style="color:'+c+';text-decoration:none;font-size:13px;font-weight:600;margin-top:10px;display:inline-block;">Read More &rarr;</a>'
+        +'</div>').join("")
+      +'</div></div>'
+      // AdSense placement hint
+      +'<div style="background:'+sc+';border:1px dashed '+c+'66;border-radius:8px;padding:12px;text-align:center;margin:0 0 20px 0;font-size:12px;color:'+mc+';">'
+      +'[Google AdSense Ad Unit Placeholder - Paste your ad code here]</div>'
+      // Newsletter/subscribe
+      +'<div style="background:'+heroG+';padding:40px;text-align:center;border-radius:12px;margin:24px 0;">'
+      +'<h2 style="font-size:20px;margin-bottom:8px;">Stay Updated</h2>'
+      +'<p style="font-size:13px;color:'+(isDark?"#ccc":"#555")+';margin-bottom:16px;">Get the latest guides and news delivered to your inbox.</p>'
+      +'<div style="display:flex;gap:8px;max-width:400px;margin:0 auto;"><input placeholder="your@email.com" style="flex:1;padding:10px 14px;border:1px solid '+bc+';border-radius:6px;font-size:13px;">'
+      +'<button style="padding:10px 20px;background:'+c+';color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;">Subscribe</button></div>'
+      +'</div>';
+  } else {
+    // AI tool site template
+    const credits=[{name:"Starter",price:"$10",credits:"100",pop:false},{name:"Pro",price:"$30",credits:"350",pop:true},{name:"Premium",price:"$100",credits:"3000",pop:false}];
+    body='<nav style="padding:14px 0;border-bottom:1px solid '+bc+';display:flex;justify-content:space-between;align-items:center;">'
+      +'<div style="font-size:18px;font-weight:700;color:'+c+';">'+siteName+'</div>'
+      +'<div style="display:flex;gap:20px;align-items:center;">'
+      +['Features','Pricing','API'].map(l=>'<a href="#" style="color:'+mc+';text-decoration:none;font-size:13px;">'+l+'</a>').join("")
+      +'<a href="#" style="padding:6px 16px;background:'+c+';color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;">Sign In</a>'
+      +'</div></nav>'
+      +'<div class="hero" style="padding:50px 0 40px;text-align:center;background:'+heroG+';margin:0 -999px;padding-left:999px;padding-right:999px;">'
+      +'<h1 style="font-size:clamp(24px,3.5vw,40px);font-weight:800;margin-bottom:10px;">'+tagline+'</h1>'
+      +'<p style="font-size:15px;color:'+(isDark?"#ccc":"#555")+';max-width:550px;margin:0 auto 24px;">'+desc+'</p>'
+      +'<a href="#" style="display:inline-block;padding:12px 32px;background:#fff;color:'+c+';border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;">Try Free</a>'
+      +'</div>'
+      // Features section
+      +(features.length?'<div style="padding:30px 0;"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;">'
+        +features.map(f=>'<div style="background:'+sc+';border:1px solid '+bc+';border-radius:10px;padding:20px;text-align:center;">'
+          +'<div style="font-size:28px;margin-bottom:8px;">⚡</div><p style="font-size:14px;color:'+mc+';">'+f+'</p></div>').join("")
+        +'</div></div>':'')
+      // Pricing / Credit system
+      +'<div style="padding:30px 0;"><h2 style="font-size:22px;text-align:center;margin-bottom:6px;">Simple Pricing</h2>'
+      +'<p style="text-align:center;font-size:13px;color:'+mc+';margin-bottom:24px;">Pay as you go. Credits never expire.</p>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:750px;margin:0 auto;">'
+      +credits.map((p,i)=>'<div style="background:'+(p.pop?c:sc)+';border:2px solid '+(p.pop?c:bc)+';border-radius:12px;padding:24px;text-align:center;position:relative;'
+        +(p.pop?';transform:scale(1.05);':'')+'">'
+        +(p.pop?'<span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:'+c+';color:#fff;padding:2px 12px;border-radius:10px;font-size:11px;font-weight:600;">Popular</span>':'')
+        +'<h3 style="font-size:16px;margin-bottom:12px;color:'+(p.pop?'#fff':tc)+';">'+p.name+'</h3>'
+        +'<div style="font-size:32px;font-weight:800;color:'+(p.pop?'#fff':c)+';margin-bottom:8px;">'+p.price+'</div>'
+        +'<p style="font-size:13px;color:'+(p.pop?'rgba(255,255,255,.7)':mc)+';">'+p.credits+' credits</p>'
+        +'<button style="margin-top:16px;padding:10px 24px;background:'+(p.pop?'#fff':c)+';color:'+(p.pop?c:'#fff')+';border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;font-size:13px;">Get Started</button>'
+        +'</div>').join("")
+      +'</div></div>'
+      // How it works
+      +'<div style="background:'+sc+';padding:30px;border-radius:12px;margin:20px 0;">'
+      +'<h2 style="font-size:18px;margin-bottom:16px;text-align:center;">How It Works</h2>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">'
+      +[{n:"1. Buy Credits",d:"Choose a plan and purchase credits"}, {n:"2. Use Tools",d:"Each tool call deducts credits (3-5 credits)"}, {n:"3. Get Results",d:"AI processes your request instantly"}]
+        .map(h=>'<div style="text-align:center;"><div style="font-size:14px;font-weight:700;color:'+c+';margin-bottom:4px;">'+h.n+'</div><p style="font-size:12px;color:'+mc+';">'+h.d+'</p></div>').join("")
+      +'</div></div>';
+  }
+
+  const fullHtml='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>'+siteName+' - '+tagline+'</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:'+bg+';color:'+tc+';line-height:1.6}.container{max-width:1100px;margin:0 auto;padding:0 20px}a{color:'+c+'}</style></head><body><div class="container">'+body+'<footer style="border-top:1px solid '+bc+';padding:20px 0;text-align:center;font-size:12px;color:'+mc+';margin-top:30px;"><p>&copy; '+new Date().getFullYear()+' '+siteName+'. All rights reserved.'
+    +(s.email?'<br>Contact: <a href="mailto:'+s.email+'">'+s.email+'</a>':'')
+    +'</p></footer></div></body></html>';
+
+  return fullHtml;
+}
+
+function showPreview(html) {
+  const f=document.getElementById("previewFrame");
+  document.getElementById("previewTitle").textContent=(state.name||"My Site")+" - Preview";
+  const i=document.createElement("iframe");i.srcdoc=html;i.style.width="100%";i.style.border="none";
+  i.onload=function(){this.style.height=this.contentWindow.document.documentElement.scrollHeight+"px";};
+  f.innerHTML="";f.appendChild(i);
+}
+function setPreviewDevice(d) {
+  const f=document.querySelector("#previewFrame iframe");if(!f)return;
+  document.querySelectorAll(".device-btn").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+  f.style.width=d==="mobile"?"375px":"100%";
+  if(d==="mobile"){f.style.margin="0 auto";f.style.display="block";}else{f.style.margin="0";}
+}
+function downloadSite() {
+  const b=new Blob([composeSite()],{type:"text/html;charset=utf-8"});
+  const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=(state.name||"site")+".html";a.click();URL.revokeObjectURL(u);
+}
+function showNextSteps() {
+  alert("🎯 Your site is generated! Next steps from the video:
+
+1. 📤 Upload to GitHub (free repo)
+2. 🚀 Deploy on Vercel or Netlify (free tier)
+3. 🌐 Buy a domain ($10/yr on Namecheap/GoDaddy)
+4. 📢 Drive traffic: AI writes forum comments with your link
+5. 💰 Monetize: Add Google AdSense code OR set up Stripe for credit payments
+
+Pro tip: Build 3-5 sites in parallel, 40+ before you hit your first winner!");
+}
+init();
+</script>
+</body>
+</html>

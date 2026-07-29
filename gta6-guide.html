@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA 6 Ultimate Guide - Walkthroughs, Tips & News</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0a0a0f;color:#e8e8f0;line-height:1.6}
+.container{max-width:1140px;margin:0 auto;padding:0 20px}
+a{color:#f5a623;text-decoration:none;transition:color .2s}
+a:hover{color:#ffc857}
+.gta-gradient{background:linear-gradient(135deg,#f5a623,#e8542a)}
+.gta-text{background:linear-gradient(135deg,#f5a623,#e8542a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,166,35,.15)}
+header .container{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:#f5a623}
+.logo small{font-size:11px;font-weight:400;color:#888;margin-left:6px}
+nav{display:flex;gap:24px}
+nav a{font-size:13px;font-weight:500;color:#aaa;padding:4px 0;border-bottom:2px solid transparent;transition:all .2s}
+nav a:hover,nav a.active{color:#f5a623;border-bottom-color:#f5a623}
+.mobile-toggle{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+
+/* Hero */
+.hero{text-align:center;padding:70px 0 50px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(ellipse at 50% 30%,rgba(245,166,35,.08),transparent 50%);pointer-events:none}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.1;margin-bottom:12px}
+.hero h1 .highlight{background:linear-gradient(135deg,#f5a623,#e8542a,#f5a623);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:16px;color:#888;max-width:600px;margin:0 auto 28px}
+.hero .cta{display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#f5a623,#e8542a);color:#0a0a0f;
+  border-radius:8px;font-weight:700;font-size:15px;transition:all .2s}
+.hero .cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(245,166,35,.3);color:#0a0a0f}
+
+/* Sections */
+section{padding:50px 0}
+section h2{font-size:26px;font-weight:800;margin-bottom:6px}
+section .sub{color:#888;font-size:14px;margin-bottom:28px}
+
+/* Article Grid */
+.article-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.article-card{background:#13131f;border:1px solid #1e1e30;border-radius:12px;overflow:hidden;transition:all .3s}
+.article-card:hover{transform:translateY(-4px);border-color:#f5a62344;box-shadow:0 8px 30px rgba(245,166,35,.08)}
+.article-card .thumb{height:170px;background:linear-gradient(135deg,#1a1a30,#2a1a20);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.article-card .thumb .icon{font-size:48px;opacity:.6}
+.article-card .thumb .badge{position:absolute;top:12px;left:12px;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600}
+.article-card .thumb .badge.new{background:#e8542a;color:#fff}
+.article-card .thumb .badge.guide{background:#f5a623;color:#0a0a0f}
+.article-card .body{padding:18px 20px}
+.article-card .body .meta{font-size:11px;color:#666;margin-bottom:6px}
+.article-card .body h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.article-card .body p{font-size:13px;color:#888}
+.article-card .body .readmore{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#f5a623}
+
+/* Feature boxes */
+.features-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.feature-box{background:#13131f;border:1px solid #1e1e30;border-radius:10px;padding:24px;text-align:center;transition:all .3s}
+.feature-box:hover{border-color:#f5a62344}
+.feature-box .icon{font-size:36px;margin-bottom:10px}
+.feature-box h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.feature-box p{font-size:13px;color:#888}
+
+/* News section */
+.news-list{display:flex;flex-direction:column;gap:14px}
+.news-item{background:#13131f;border:1px solid #1e1e30;border-radius:10px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;transition:all .2s}
+.news-item:hover{border-color:#f5a62344}
+.news-item .left{flex:1}
+.news-item .left .date{font-size:11px;color:#666;margin-bottom:2px}
+.news-item .left h4{font-size:15px;font-weight:600}
+.news-item .left p{font-size:12px;color:#888;margin-top:2px}
+.news-item .tag{font-size:11px;padding:3px 10px;border-radius:6px;font-weight:600;white-space:nowrap}
+.news-item .tag.rumor{background:rgba(245,166,35,.15);color:#f5a623}
+.news-item .tag.confirmed{background:rgba(16,185,129,.15);color:#10b981}
+.news-item .tag.leak{background:rgba(239,68,68,.15);color:#ef4444}
+
+/* Ad notice */
+.ad-notice{background:rgba(245,166,35,.06);border:1px dashed rgba(245,166,35,.25);border-radius:8px;padding:10px;text-align:center;font-size:11px;color:#666;margin:20px 0}
+
+/* Newsletter */
+.newsletter{background:linear-gradient(135deg,#1a1a30,#2a1a20);border-radius:12px;padding:40px;text-align:center;margin:30px 0}
+.newsletter h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.newsletter p{font-size:14px;color:#888;margin-bottom:20px}
+.newsletter .form{display:flex;gap:8px;max-width:420px;margin:0 auto}
+.newsletter input{flex:1;padding:12px 16px;background:#0a0a0f;border:1px solid #1e1e30;border-radius:8px;color:#fff;font-size:14px}
+.newsletter input:focus{outline:none;border-color:#f5a623}
+.newsletter button{padding:12px 28px;background:linear-gradient(135deg,#f5a623,#e8542a);color:#0a0a0f;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+
+/* Footer */
+footer{border-top:1px solid #1e1e30;padding:30px 0;text-align:center;font-size:13px;color:#666}
+footer .links{display:flex;justify-content:center;gap:20px;margin-bottom:12px}
+footer .links a{font-size:13px;color:#888}
+
+/* Section divider */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(245,166,35,.15),transparent);margin:0}
+
+/* Responsive */
+@media(max-width:768px){
+  nav{display:none}
+  .mobile-toggle{display:block}
+  .hero{padding:50px 0 30px}
+  .newsletter .form{flex-direction:column}
+  .news-item{flex-direction:column;align-items:flex-start;gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo"><span>GTA VI</span> Guide <small>Ultimate Resource</small></div>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">Guides</a>
+      <a href="#">News</a>
+      <a href="#">Maps</a>
+      <a href="#">Vehicles</a>
+      <a href="#">Weapons</a>
+    </nav>
+    <button class="mobile-toggle">☰</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Hero -->
+  <section class="hero">
+    <h1>The Ultimate <span class="highlight">GTA 6</span> Guide</h1>
+    <p>Complete walkthroughs, hidden collectibles, vehicle locations, mission strategies, and the latest news on Grand Theft Auto VI. Updated daily.</p>
+    <a href="#" class="cta">Browse All Guides →</a>
+  </section>
+
+  <!-- Feature boxes -->
+  <div class="features-box">
+    <div class="feature-box">
+      <div class="icon">🎮</div>
+      <h3>Mission Walkthroughs</h3>
+      <p>Step-by-step guides for every main story mission and side quest.</p>
+    </div>
+    <div class="feature-box">
+      <div class="icon">🗺️</div>
+      <h3>Interactive Maps</h3>
+      <p>Complete Vice City map with all collectibles, shops, and secrets.</p>
+    </div>
+    <div class="feature-box">
+      <div class="icon">💰</div>
+      <h3>Money Making</h3>
+      <p>Best ways to earn cash fast, stock market tips, and investment guides.</p>
+    </div>
+    <div class="feature-box">
+      <div class="icon">🏎️</div>
+      <h3>Vehicle Database</h3>
+      <p>All cars, bikes, boats, and aircraft with stats and locations.</p>
+    </div>
+    <div class="feature-box">
+      <div class="icon">🔫</div>
+      <h3>Weapons Guide</h3>
+      <p>Every weapon in GTA 6 with stats, unlock requirements, and best uses.</p>
+    </div>
+    <div class="feature-box">
+      <div class="icon">🥚</div>
+      <h3>Easter Eggs</h3>
+      <p>All hidden secrets, references, and mysteries in Vice City.</p>
+    </div>
+  </div>
+
+  <!-- Ad placeholder -->
+  <div class="ad-notice">[ Google AdSense Ad Unit - Leaderboard 728×90 ]</div>
+
+  <!-- Latest Guides -->
+  <section>
+    <h2>Latest Guides</h2>
+    <p class="sub">Fresh walkthroughs and strategy guides updated daily</p>
+    <div class="article-grid">
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Guide</span><span class="icon">📖</span></div>
+        <div class="body">
+          <div class="meta">July 28, 2026 • 12 min read</div>
+          <h3>GTA 6 Complete Story Walkthrough</h3>
+          <p>Full mission-by-mission guide covering the entire main storyline. All choices, outcomes, and secret endings revealed.</p>
+          <a href="#" class="readmore">Read Guide →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="thumb"><span class="badge new">New</span><span class="icon">🗺️</span></div>
+        <div class="body">
+          <div class="meta">July 26, 2026 • 8 min read</div>
+          <h3>All 100 Collectible Locations</h3>
+          <p>Complete map with every hidden package, letter scrap, and unique collectible in Vice City and surrounding areas.</p>
+          <a href="#" class="readmore">Read Guide →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Guide</span><span class="icon">💰</span></div>
+        <div class="body">
+          <div class="meta">July 24, 2026 • 6 min read</div>
+          <h3>How to Make $10M+ Fast</h3>
+          <p>The ultimate money-making guide. Best heists, side hustles, stock market manipulation, and passive income strategies.</p>
+          <a href="#" class="readmore">Read Guide →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ad placeholder -->
+  <div class="ad-notice">[ Google AdSense Ad Unit - In-feed Native Ad ]</div>
+
+  <!-- Beginner's Guide -->
+  <section>
+    <h2>Beginner's Guide</h2>
+    <p class="sub">Everything you need to know before starting GTA 6</p>
+    <div class="article-grid">
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Guide</span><span class="icon">🎯</span></div>
+        <div class="body">
+          <div class="meta">July 22, 2026 • 5 min read</div>
+          <h3>10 Tips Before You Start</h3>
+          <p>Essential tips every new player should know before diving into Vice City. Save time, money, and frustration.</p>
+          <a href="#" class="readmore">Read Guide →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Guide</span><span class="icon">🎮</span></div>
+        <div class="body">
+          <div class="meta">July 20, 2026 • 7 min read</div>
+          <h3>Best Settings & Controls</h3>
+          <p>Optimized control schemes, graphics settings for best performance, and accessibility options you should enable.</p>
+          <a href="#" class="readmore">Read Guide →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Guide</span><span class="icon">🏠</span></div>
+        <div class="body">
+          <div class="meta">July 18, 2026 • 4 min read</div>
+          <h3>Properties & Investments</h3>
+          <p>Complete guide to buying properties in GTA 6. Which ones to buy first, passive income, and best ROI.</p>
+          <a href="#" class="readmore">Read Guide →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- News -->
+  <section>
+    <h2>GTA 6 News & Updates</h2>
+    <p class="sub">Latest announcements, patches, and community discoveries</p>
+    <div class="news-list">
+      <div class="news-item">
+        <div class="left">
+          <div class="date">July 29, 2026</div>
+          <h4>Rockstar Confirms First Major DLC — "Vice City Nights"</h4>
+          <p>New story expansion coming holiday 2026 with fresh missions, vehicles, and a new district to explore.</p>
+        </div>
+        <span class="tag confirmed">Confirmed</span>
+      </div>
+      <div class="news-item">
+        <div class="left">
+          <div class="date">July 27, 2026</div>
+          <h4>Update 1.0.5 Patch Notes Released</h4>
+          <p>Performance improvements, bug fixes, and new ray tracing options for PC and next-gen consoles.</p>
+        </div>
+        <span class="tag confirmed">Confirmed</span>
+      </div>
+      <div class="news-item">
+        <div class="left">
+          <div class="date">July 25, 2026</div>
+          <h4>Hidden GTA 6 Easter Egg Points to GTA 7 Setting?</h4>
+          <p>Players discover a mysterious in-game message that may hint at the next game's location.</p>
+        </div>
+        <span class="tag rumor">Rumor</span>
+      </div>
+      <div class="news-item">
+        <div class="left">
+          <div class="date">July 23, 2026</div>
+          <h4>New Leaked Gameplay Shows Underwater Exploration</h4>
+          <p>Dataminers uncover assets suggesting extensive underwater content including submarines and sea-based missions.</p>
+        </div>
+        <span class="tag leak">Leak</span>
+      </div>
+      <div class="news-item">
+        <div class="left">
+          <div class="date">July 21, 2026</div>
+          <h4>GTA 6 Online Beta Announced — Registration Open</h4>
+          <p>Rockstar opens sign-ups for the GTA 6 Online beta test. First wave invites going out in August.</p>
+        </div>
+        <span class="tag confirmed">Confirmed</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Vehicles section -->
+  <section>
+    <h2>Vehicle Database</h2>
+    <p class="sub">Every vehicle in GTA 6 with specs and locations</p>
+    <div class="article-grid">
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Cars</span><span class="icon">🏎️</span></div>
+        <div class="body">
+          <h3>Sports Cars</h3>
+          <p>Complete list of all sports cars, supercars, and tuners. Stats, spawn locations, and purchase prices.</p>
+          <a href="#" class="readmore">View All →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Bikes</span><span class="icon">🏍️</span></div>
+        <div class="body">
+          <h3>Motorcycles & Bicycles</h3>
+          <p>Every two-wheeler in GTA 6 from street bikes to dirt bikes. Speed and handling stats included.</p>
+          <a href="#" class="readmore">View All →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="thumb"><span class="badge guide">Air</span><span class="icon">✈️</span></div>
+        <div class="body">
+          <h3>Aircraft & Helicopters</h3>
+          <p>Complete aircraft database. Jets, prop planes, helicopters, and the elusive fighter jet locations.</p>
+          <a href="#" class="readmore">View All →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h3>Stay Ahead of the Game</h3>
+    <p>Get the latest GTA 6 guides, secrets, and news delivered to your inbox. No spam, ever.</p>
+    <div class="form">
+      <input type="email" placeholder="your@email.com">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Ad placeholder -->
+  <div class="ad-notice">[ Google AdSense Ad Unit - Footer Banner ]</div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Affiliate Disclosure</a>
+    </div>
+    <p>© 2026 GTA VI Guide. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.<br>
+    Grand Theft Auto VI is a trademark of Rockstar Games.</p>
+  </div>
+</footer>
+</body>
+</html>
